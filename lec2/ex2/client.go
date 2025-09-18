@@ -27,7 +27,7 @@ func main() {
 		go func() { // anonymous function
 			defer wg.Done() // at end of function, decrement 1 from wg
 			args := Args{Message:"Hi from thread: " + strconv.Itoa(i)}
-			var res int
+			var res int //we're not using this variable, but pointer to return var is required by the RPC call signature (we're just adding message not returning anything from the server/RPC call)
 			err := client.Call("MessageService.AddMessage", &args, &res)
 			if err != nil {
 				log.Fatal("MessageService.AddMessage error:", err)

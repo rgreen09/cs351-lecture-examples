@@ -22,8 +22,8 @@ func (t MessageService) AddMessage(args *Args, reply *int) error {
 
 func (t MessageService) GetMessages(args *Args, reply *[]string) error {
 	log.Println("Returning Messages", messages)
-	*reply = messages
-	messages = []string{}
+	*reply = messages // at the address of the reply pointer, we place the messages
+	messages = []string{} //once we send the messages to the client, we clear the messages from the server
 	return nil
 }
 
